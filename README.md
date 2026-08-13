@@ -1,8 +1,6 @@
 # Cu₂O inverse-design project
 
-MPhys computational project (Ohadi lab, St Andrews). **Question:** what cavity parameters would push *visible* Rydberg exciton–polariton splitting in Cu₂O to higher principal quantum number \(n\) than the observed cutoff (\(n \approx 6\))?
-
-This folder is the **modular path**: one phase per session, review before the next. Sibling `../Polariton Project - Full Build/` is reference only — do not mix code or commits.
+Computational project (Ohadi lab, St Andrews). **Question:** what cavity parameters would push *visible* Rydberg exciton–polariton splitting in Cu₂O to higher principal quantum number \(n\) than the observed cutoff (\(n \approx 6\))?
 
 **Sources.** Orfanakis et al., *Nat. Mater.* (2022) is the cavity and visibility baseline (\(\kappa \approx 1.85\,\mathrm{meV}\), cutoff \(n \approx 6\)). Fredrik Hesselgren’s BSc notebooks supply the yellow-series absorption fit for later extrapolation.
 
