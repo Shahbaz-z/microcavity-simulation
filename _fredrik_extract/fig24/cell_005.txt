@@ -1,0 +1,36 @@
+λ_c = 575*10**-9
+w_c = sc.c/λ_c
+m_cav = 10**-61 # Guess
+E_g = 2.17208 # from https://www.nature.com/articles/nature13832.pdf
+Ry = 0.09421997117656487 # From curve fit of absorption data
+
+def Cavity_E(k_parallel):
+    return ((sc.hbar*k_parallel)**2)/(2*m_cav)+w_c*sc.hbar
+
+def Exciton_E(n):
+    return (E_g-Ry/(n**2))*10**-19
+2
+E = []
+C = []
+U = []
+L = []
+Ks = np.linspace(-3*10**-6, 3*10**-6, 10000)
+for k in  Ks:
+    Eexc = Exciton_E(1)
+    Ecav = Cavity_E(k)
+    
+    C.append(Ecav)
+    E.append(Eexc)
+    upper, lower = EigenfreqExciton(Eexc, Ecav, 10**-19)
+    U.append(upper)
+    L.append(lower)
+    
+fig, ax = plt.subplots(figsize=(10, 5))
+fig.suptitle("Upper and lower polaritons compared to uncoupled cavity and exciton energies")
+plt.plot(Ks*10**6, E, label ="Exciton energy", linestyle="--", color="r")
+plt.plot(Ks*10**6, C, label="Cavity energy", linestyle="--", color="b")
+plt.plot(Ks*10**6, U, label="Upper polariton", color="r")
+plt.plot(Ks*10**6, L, label="Lower polariton", color="b")
+ax.set_xlabel("$k_‖$ $(μm^{-1})$")
+ax.set_ylabel("E (J)")
+plt.legend()

@@ -1,0 +1,21 @@
+PASS  fresnel_TE_0: theta=0 deg TE: R=0.040000 T=0.960000 R+T=1.0000000000
+PASS  fresnel_TM_0: theta=0 deg TM: R=0.040000 T=0.960000 R+T=1.0000000000
+PASS  fresnel_TE_20: theta=20 deg TE: R=0.047081 T=0.952919 R+T=1.0000000000
+PASS  fresnel_TM_20: theta=20 deg TM: R=0.033452 T=0.966548 R+T=1.0000000000
+PASS  fresnel_TE_45: theta=45 deg TE: R=0.092013 T=0.907987 R+T=1.0000000000
+PASS  fresnel_TM_45: theta=45 deg TM: R=0.008466 T=0.991534 R+T=1.0000000000
+PASS  fresnel_normal_R: normal-incidence R: engine=0.0400000000 exact=0.0400000000
+PASS  airy_fsr: FSR analytic=123.9842 meV  numeric=124.0248 meV  rel.err=0.033%
+PASS  dbr_stopband: Tmin at 572.3 nm; design≈572.7 nm (4n_L d_L=577.6, 4n_H d_H=567.8)
+PASS  parity_dbr10: DBR10 T corr=1.000000 rmse=6.109e-16 | R corr=1.000000 rmse=1.158e-15
+PASS  parity_cavity: cavity L=33010nm R corr=1.000000 rmse=1.251e-14 | T corr=1.000000 rmse=1.246e-14
+PASS  parity_cavity_angle: cavity theta=15 deg R corr=1.000000 rmse=1.686e-15
+PASS  figs1_dbr_10: 10-pair stopband corr=0.9947 rmse=0.0017
+PASS  figs1_dbr_13: 13-pair stopband corr=0.9919 rmse=0.0006
+PASS  fig2_maps: Fig2 corr(R)=0.9625 corr(T)=0.9688  N=10/13
+PASS  fig3_maps: Fig3 corr(T)=0.9678  N=10/13
+n_fail=0
+orientation=10/13
+quick=False
+engine=tmm.coh_tmm (Byrnes)
+legacy=src.tmm retained for parity only

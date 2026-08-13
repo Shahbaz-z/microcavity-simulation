@@ -1,0 +1,57 @@
+000 ma # Main
+001 co %matplotlib widget
+002 ma ## Fitting data
+003 ma ### Fetching data, defining absorptions, finding peaks and valleys
+004 co %config InlineBackend.figure_format = 'retina'
+005 ma ### Curve fitting to data
+006 co from IPython.display import clear_output
+007 co masterFit = [-0.3515811046388097, # Q
+008 co # Q - shape
+009 ma ### Fitting the last 3 peaks
+010 co # Manual parameters to determine
+011 co 
+012 ma ### Finding areas
+013 co # def Phonon(E, c, h, E_n):
+014 ma ### Analyzing data
+015 ma #### Initial fit of curve fit parameters and theoretical expectations
+016 co Q_ns = masterFit2[0]
+017 ma #### Accounting for quantum defect in peak energy
+018 co # Energy Quantum defect
+019 co # Printing used to get values and uncertainties
+020 ma ## Getting scaling coefficient
+021 co # n = 3 area
+022 ma ## Model
+023 ma ### Coupled oscilator model with 12 x 12 hamiltonian
+024 co # Cavity energy
+025 ma ### Hopfield coefficients
+026 co # Cavity energy
+027 co import numpy as np
+028 ma ### Determining splittings
+029 co def format_ticks(x, pos):
+030 co def EcS(k, gamma_c):
+031 co # Define the function to fit
+032 ma ### Intensity graphs
+033 co import math
+034 co gamma_c = 7.418957635740853e-05#0.003 FROM TMM CALCULATIONS
+035 co eParams = [(2.135, 2.185), (2.1675, 2.173)]
+036 co #Delete later:
+037 co import string
+038 ma ### Linewdith dependent on energy
+039 co print(valleys[0])
+040 co # 3 phonon backgrounds
+041 ma ## Transfer matrix method
+042 ma ### Code for ... cavtrnTE6.m
+043 co import numpy as np
+044 ma ### Code for ...catvtrnTM6.m
+045 co def cavtrnTM6(theta0, ri, d, lambda_0):
+046 ma ### Code for ...standrews6c.m
+047 co # Defining constants
+048 co from datetime import datetime
+049 co lambdamin = 570 
+050 co tddata_trans = tddata[:]
+051 ma ### Variable cavity linewidth
+052 co 
+053 co %matplotlib widget
+054 co lambdamin = 571
+055 co fig, ax = plt.subplots(4,1, figsize=(7,14))
+056 co import matplotlib.pyplot as plt

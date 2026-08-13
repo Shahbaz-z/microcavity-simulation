@@ -1,0 +1,128 @@
+# Fig 1 parameters
+k_0  = 1
+m_0  = 1
+m_A  = m_0
+m_B  = m_0
+k_A  = k_0
+w_0A = np.sqrt(k_A/m_A)
+#g    = 0.08*k_0
+DK   = np.linspace(-k_0, k_0, 5000)
+x    = []
+y1A  = []
+y1B  = []
+y2A  = []
+y2B  = []
+
+G = [0.08]
+fig, ax = plt.subplots(figsize = (10,10), sharey = True, sharex = True)
+fig.suptitle("Classical strongly coupled osccilator model")
+
+Y01 = []
+Y02 = []
+for dK in DK:
+    k_B = k_0+dK
+    w_0B = np.sqrt(k_B/m_A)
+    x.append(dK/k_0)
+    Y01.append(w_0A)
+    Y02.append(w_0B)
+    
+
+norm = 0
+for i,g in enumerate(G):
+    Y1 = []
+    Y2 = []
+
+    # Calculating data
+    for dK in DK:
+        k_B = k_0+dK
+        #w_0B = np.sqrt(k_B/m_A)
+        #x.append(dK/k_0)
+        #y1A.append(w_0A)
+        #y1B.append(w_0B)
+        w_P, w_M = EigenfreqClassic(k_A, k_B, m_A, m_B, g*k_0)
+        Y1.append(w_P)
+        Y2.append(w_M)
+    
+    if g == 0:
+        ax.plot(x, Y01, color="red", label="$ω^0_A/ω_0$")
+        ax.plot(x, Y02, color="blue", label="$ω^0_B/ω_0$")
+        ax.set_title("No coupling")
+    else:
+        ax.plot(x, Y1, color="firebrick", label="$ω_+/ω_0$")
+        ax.plot(x, Y2, color="darkblue", label="$ω_-/ω_0$")
+        ax.plot(x, Y01, color="red", linestyle="--", label="$ω^0_A/ω_0$" )
+        ax.plot(x, Y02, color="blue", linestyle="--", label="$ω^0_B/ω_0$"  )
+        ax.set_title(f"$g = {g}k_0$")
+        ax.axvline(x=0, color='k', linestyle=':') 
+    if i == 0 or i == 1:
+        ax.legend()
+
+    ax.set_ylabel('$ω/ω_0$')
+    ax.set_xlabel('$Δk/k_0$')
+    
+plt.tight_layout()
+
+
+# Fig 1 parameters
+k_0  = 1
+m_0  = 1
+m_A  = m_0
+m_B  = m_0
+k_A  = k_0
+w_0A = np.sqrt(k_A/m_A)
+#g    = 0.08*k_0
+DK   = np.linspace(-k_0, k_0, 5000)
+x    = []
+y1A  = []
+y1B  = []
+y2A  = []
+y2B  = []
+
+G = [0, 0.001, 0.01, 0.04, 0.08, 0.2]
+fig, ax = plt.subplots(2, 3, figsize = (5,5), sharey = True, sharex = True)
+ax = ax.flatten()
+fig.suptitle("Classical coupled osccilator model")
+
+Y01 = []
+Y02 = []
+for dK in DK:
+    k_B = k_0+dK
+    w_0B = np.sqrt(k_B/m_A)
+    x.append(dK/k_0)
+    Y01.append(w_0A)
+    Y02.append(w_0B)
+    
+
+norm = 0
+for i,g in enumerate(G):
+    Y1 = []
+    Y2 = []
+
+    # Calculating data
+    for dK in DK:
+        k_B = k_0+dK
+        #w_0B = np.sqrt(k_B/m_A)
+        #x.append(dK/k_0)
+        #y1A.append(w_0A)
+        #y1B.append(w_0B)
+        w_P, w_M = EigenfreqClassic(k_A, k_B, m_A, m_B, g*k_0)
+        Y1.append(w_P)
+        Y2.append(w_M)
+    
+    if g == 0:
+        ax[i].plot(x, Y01, color="red", label="$ω^0_A/ω_0$")
+        ax[i].plot(x, Y02, color="blue", label="$ω^0_B/ω_0$")
+        ax[i].set_title("No coupling")
+    else:
+        ax[i].plot(x, Y1, color="firebrick", label="$ω_+/ω_0$")
+        ax[i].plot(x, Y2, color="darkblue", label="$ω_-/ω_0$")
+        ax[i].plot(x, Y01, color="red", linestyle="--", label="$ω^0_A/ω_0$" )
+        ax[i].plot(x, Y02, color="blue", linestyle="--", label="$ω^0_B/ω_0$"  )
+        ax[i].set_title(f"$g = {g}k_0$")
+        ax[i].axvline(x=0, color='k', linestyle=':') 
+    if i == 0 or i == 1:
+        ax[i].legend()
+
+    ax[i].set_ylabel('$ω/ω_0$')
+    ax[i].set_xlabel('$Δk/k_0$')
+plt.tight_layout()

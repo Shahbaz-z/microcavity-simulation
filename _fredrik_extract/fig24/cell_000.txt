@@ -1,0 +1,40 @@
+%matplotlib widget
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.constants as sc  # https://docs.scipy.org/doc/scipy/reference/constants.html
+
+# Variables
+g   = 0 # Coupling strength
+k_A = 0
+m_A = 1 # A Mass
+k_B = 0
+m_b = 1 # B Mass
+w_0A = np.sqrt(k_A/m_A)
+w_0B = np.sqrt(k_B/m_A)
+
+
+def EigenfreqClassic(k_A, K_B, m_A, m_B, g):
+    w_A = np.sqrt((k_A+g)/m_A)
+    w_B = np.sqrt((k_B+g)/m_B)
+    
+    t = np.sqrt(g/m_A)*np.sqrt(g/m_B)
+    b = np.sqrt(w_A*w_B)
+    gamma = t / b
+    
+    w_P = 0.5*(w_A**2+w_B**2+np.sqrt((w_A**2-w_B**2)**2+4*gamma*w_A*w_B))
+    w_M = 0.5*(w_A**2+w_B**2-np.sqrt((w_A**2-w_B**2)**2+4*gamma*w_A*w_B))
+
+    return w_P, w_M
+'''
+def EigenfreqClassic(k_A, k_B, m_A, m_B, g):
+    w_A = np.sqrt((k_A + g) / m_A)
+    w_B = np.sqrt((k_B + g) / m_B)
+    
+    gamma = (g / m_A) * (g / m_B)
+    
+    w_P = 0.5 * (w_A**2 + w_B**2 + np.sqrt((w_A**2 - w_B**2)**2 + 4 * gamma * w_A * w_B))
+    w_M = 0.5 * (w_A**2 + w_B**2 - np.sqrt((w_A**2 - w_B**2)**2 + 4 * gamma * w_A * w_B))
+
+    return w_P, w_M
+
+'''

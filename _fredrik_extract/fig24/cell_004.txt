@@ -1,0 +1,57 @@
+# https://homepages.iitb.ac.in/~shaurya_gupta/images/VCSEL_Report.pdf
+n1 = 1.4589 # https://refractiveindex.info/?shelf=main&book=SiO2&page=Malitson
+n2 = 2.1339 # https://refractiveindex.info/?shelf=main&book=Ta2O5&page=Bright-amorphous
+n3 = 1
+n4 = 1
+Ns = [11, 9, 7, 5]
+Rs = [[],[],[],[],[]]
+lo = 575*(10**-9)
+for l in np.arange(300*(10**-9), 800*(10**-9), 0.1*(10**-9)):
+    for i in range(len(Ns)):
+        N = Ns[i]
+        r = Rs[i]
+        
+        k1 = 2*np.pi*n1/l
+        d1 = lo/(4*n1)
+        p1 = k1*d1
+
+        k2 = 2*np.pi*n2/l
+        d2 = lo/(4*n2)
+        p2 = k2*d2
+
+        A1 = (n2+n1)/(2*n2)
+        A2 = (n2-n1)/(2*n2)
+        A3 = (n1+n2)/(2*n1)
+        A4 = (n1-n2)/(2*n1)
+
+        D12 = np.array([[A1, A2], [A2, A1]], dtype=complex)
+        D21 = np.array([[A3, A4], [A4, A3]], dtype=complex)
+
+        P1 =  np.array([[np.exp(1j*p1), 0],[0, np.exp(-1j*p1)]], dtype=complex)
+        P2 =  np.array([[np.exp(1j*p2), 0],[0, np.exp(-1j*p2)]], dtype=complex)
+
+        M = D21@P1@D12@P1
+        Mn = np.linalg.matrix_power(M, N)
+
+        # GaN and SiO2
+        A3 = (n1+n3)/(2*n3)
+        A4 = (n1-n3)/(2*n3)
+        D31 = np.array([[A3, A4], [A4, A3]], dtype=complex)
+        P1 = np.array([[np.exp(1j*p1), 0],[0, np.exp(-1j*p1)]], dtype=complex)
+
+        #Ta2O5 and air
+        A3 = (n2+n4)/(2*n4)
+        A4 = (n2-n4)/(2*n4)
+        D24 = np.array([[A3, A4], [A4, A3]], dtype=complex)
+        Mf = D24@Mn@D31@P1
+
+        r.append(np.abs(Mf[1,0]/Mf[0,0]))
+    
+fig, ax = plt.subplots(figsize=(7, 5))
+for i in range(len(Ns)):
+    plt.plot(np.arange(300, 800, 0.1), Rs[i], label=f"N = {Ns[i]}")
+plt.legend(fontsize=14)
+ax.set_xlabel("Wavelength (nm)", fontsize=14)
+ax.set_ylabel("Reflectivity %", fontsize=14)
+ax.set_yticks([0.25, 0.5, 0.75, 1])
+plt.grid(True)
